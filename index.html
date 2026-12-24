@@ -9,6 +9,7 @@
         :root {
             --primary-gold: #d4af37; --bg-dark: #1a1a1a; --bg-panel: #2a2a2a;
             --bg-input: #333; --text-light: #e0e0e0; --border-radius: 6px; --border-color: #555;
+            --cards-per-row: 3;
         }
         body.theme-parchment {
             --primary-gold: #8b6914; --bg-dark: #f0e6d2; --bg-panel: #e3d5b8;
@@ -54,23 +55,42 @@
             --primary-gold: #48cae4; --bg-dark: #1a2226; --bg-panel: #253036;
             --bg-input: #32444d; --text-light: #e0f7fa; --border-color: #52757a;
         }
-        
+
         body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--bg-dark); color: var(--text-light); margin: 0; padding: 10px; font-size: 0.9em; transition: 0.3s; }
-        
+
         h1 { margin: 0 0 10px 0; font-size: 1.5em; color: var(--primary-gold); }
         h2 { margin: 10px 0 5px 0; font-size: 1.2em; color: var(--primary-gold); border-bottom: 1px solid var(--primary-gold); }
         h3 { margin: 5px 0; font-size: 1.1em; color: var(--primary-gold); }
 
-        .container { max-width: 1200px; margin: 0 auto; }
-        .header-flex { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--primary-gold); padding-bottom: 5px; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
-        
+        .container { max-width: 1280px; margin: 0 auto; }
+        .header-flex { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--primary-gold); padding-bottom: 6px; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
+        .section-header-flex { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+
         .section-panel { background-color: var(--bg-panel); padding: 10px 15px; border-radius: var(--border-radius); margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+
+        /* Sélecteur de grille style page MJ */
+        .grid-switcher {
+            display: inline-flex; align-items: center; gap: 3px;
+            background-color: var(--bg-input); border: 1px solid var(--border-color);
+            border-radius: 5px; padding: 2px 4px;
+        }
+        .grid-switcher-label {
+            font-size: 0.78em; color: var(--primary-gold); font-weight: bold;
+            padding: 0 5px; white-space: nowrap;
+        }
+        .grid-col-btn {
+            background: transparent; color: var(--text-light); border: 1px solid transparent;
+            border-radius: 4px; padding: 3px 8px; font-size: 0.84em; font-weight: bold;
+            cursor: pointer; transition: 0.15s;
+        }
+        .grid-col-btn:hover { border-color: var(--primary-gold); color: var(--primary-gold); filter: none; }
+        .grid-col-btn.active { background-color: var(--primary-gold); color: #000; border-color: var(--primary-gold); }
 
         /* Grilles structurées */
         .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
         .grid-6-strict { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
         .grid-3-strict { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px; }
-        .grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .grid-cards { display: grid; grid-template-columns: repeat(var(--cards-per-row), minmax(0, 1fr)); gap: 14px; }
 
         label { display: block; font-weight: bold; color: var(--primary-gold); font-size: 0.85em; }
         input[type="text"], input[type="number"], select, textarea {
@@ -81,48 +101,59 @@
 
         button, .btn-file {
             background-color: var(--primary-gold); color: #000; border: none; padding: 6px 12px;
-            font-size: 0.95em; font-weight: bold; border-radius: 4px; cursor: pointer; text-align: center;
+            font-size: 0.92em; font-weight: bold; border-radius: 4px; cursor: pointer; text-align: center;
         }
         button:hover, .btn-file:hover { filter: brightness(1.1); }
         .btn-file { background-color: var(--bg-input); color: var(--text-light); border: 1px solid var(--border-color); }
+        .btn-add-card { padding: 4px 10px; font-size: 0.84em; }
 
         /* Style Identité Agrandie */
         .identity-large { font-size: 1.5em !important; font-weight: bold; padding: 6px !important; margin-top: 2px; }
         .label-large { font-size: 1.05em !important; }
 
         /* Alignement horizontal pour les caractéristiques et les jauges */
-        .stat-box { 
-            display: flex; align-items: center; justify-content: space-between; 
-            background-color: var(--bg-input); padding: 6px 10px; 
+        .stat-box {
+            display: flex; align-items: center; justify-content: space-between;
+            background-color: var(--bg-input); padding: 6px 10px;
             border-radius: var(--border-radius); border: 1px solid var(--border-color); gap: 8px;
         }
         .stat-box label { margin: 0; white-space: nowrap; }
         .stat-box input[type="number"] { width: 50px; text-align: center; font-size: 1.1em; font-weight: bold; padding: 3px; margin: 0; }
         .stat-box input[type="text"] { width: 100px; text-align: center; font-size: 1em; font-weight: bold; padding: 3px; margin: 0; }
-        
+
         .gauge-compact { display: flex; align-items: center; gap: 3px; margin: 0; }
         .gauge-compact input[type="number"] { width: 45px; padding: 3px; }
         .gauge-separator { font-size: 1.1em; font-weight: bold; color: var(--primary-gold); padding: 0 2px; }
 
-        /* Cartes Image */
+        /* Cartes Image & Expériences */
         .card { position: relative; background: linear-gradient(145deg, var(--bg-panel), var(--bg-dark)); border: 1px solid var(--primary-gold); border-radius: 8px; padding: 10px; text-align: center; display: flex; flex-direction: column; }
-        .card-title { font-weight: bold; font-size: 1em; background: transparent; border: none; border-bottom: 1px dashed var(--primary-gold); color: var(--primary-gold); text-align: center; margin-bottom: 8px; padding: 2px; }
-        .card-img-preview { width: 100%; aspect-ratio: 5 / 7; object-fit: contain; background-color: #111; border-radius: 6px; border: 1px solid var(--border-color); display: none; margin-bottom: 5px; }
+        .card-title { font-weight: bold; font-size: 1em; background: transparent; border: none; border-bottom: 1px dashed var(--primary-gold); color: var(--primary-gold); text-align: center; margin-bottom: 8px; padding: 2px 26px; }
+        .card-img-preview { width: 100%; aspect-ratio: 5 / 7; object-fit: contain; background-color: #111; border-radius: 6px; border: 1px solid var(--border-color); display: none; margin-bottom: 5px; cursor: zoom-in; }
         .file-input { font-size: 0.75em; color: var(--text-light); width: 100%; margin-top: auto; }
 
-        /* Bouton de suppression de carte */
+        /* Bouton de suppression & Zoom (style MJ) */
         .btn-delete-card {
             position: absolute; top: 5px; right: 5px;
-            background-color: rgba(230, 57, 70, 0.8); color: white;
-            border: none; border-radius: 4px; padding: 4px;
-            cursor: pointer; display: flex; align-items: center; justify-content: center;
-            font-size: 0.9em; transition: 0.2s; z-index: 10;
+            background-color: rgba(230, 57, 70, 0.85); color: white;
+            border: none; border-radius: 4px; padding: 3px 6px;
+            cursor: pointer; font-size: 0.85em; line-height: 1; transition: 0.15s; z-index: 10;
         }
-        .btn-delete-card:hover {
-            background-color: rgba(230, 57, 70, 1); transform: scale(1.1);
-        }
+        .btn-delete-card:hover { background-color: rgba(230, 57, 70, 1); transform: scale(1.1); }
 
-        .portrait-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-gold); display: none; margin: 0 auto 5px auto; }
+        .btn-zoom-card {
+            position: absolute; top: 5px; left: 5px; z-index: 10;
+            background-color: rgba(0, 0, 0, 0.72); color: var(--primary-gold);
+            border: 1px solid var(--primary-gold); border-radius: 4px;
+            padding: 3px 6px; font-size: 0.85em; cursor: pointer;
+            line-height: 1; transition: 0.15s;
+        }
+        .btn-zoom-card:hover { transform: scale(1.1); background-color: #000; }
+
+        .portrait-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-gold); display: none; margin: 0 auto 5px auto; cursor: zoom-in; }
+
+        /* Expériences dynamiques */
+        .exp-card-head { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; padding-right: 26px; }
+        .exp-val-input { width: 58px !important; flex-shrink: 0; text-align: center; font-weight: bold; }
 
         /* Styles spécifiques Montée de Niveau */
         .level-up-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px; }
@@ -133,22 +164,15 @@
         .tier-option { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; font-size: 0.85em; }
         .tier-boxes { display: flex; gap: 3px; flex-shrink: 0; }
         .tier-footer { margin-top: auto; padding-top: 15px; border-top: 1px dashed var(--border-color); font-size: 0.85em; text-align: justify; }
-        
-        /* Style description état */
-        .state-desc-box {
-            font-size: 0.85em; text-align: left; background: rgba(0,0,0,0.2); 
-            padding: 10px; border-radius: 4px; border: 1px solid var(--border-color); 
-            margin-top: 5px; flex-grow: 1; overflow-y: auto; white-space: pre-wrap;
-        }
 
         @media (max-width: 850px) {
-            .grid-cards, .grid-3-strict, .level-up-container { grid-template-columns: repeat(2, 1fr); }
+            .grid-3-strict, .level-up-container { grid-template-columns: repeat(2, 1fr); }
             .grid-6-strict { grid-template-columns: repeat(3, 1fr); }
         }
         @media (max-width: 600px) {
             .grid-cards, .grid-3-strict, .grid-6-strict, .level-up-container { grid-template-columns: 1fr; }
         }
-        
+
         /* Capacités Spéciales par classe */
         .card-druid-only { display: none; }
         body.theme-Druide .card-druid-only { display: flex; }
@@ -172,27 +196,74 @@
             opacity: 0.6; box-shadow: none;
         }
 
-        .gauge-compact button {
-            padding: 2px 8px; margin: 0 2px; font-size: 0.8em; cursor: pointer;
-        }
+        .gauge-compact button { padding: 2px 8px; margin: 0 2px; font-size: 0.8em; cursor: pointer; }
 
-        /* Message de confirmation de copie */
+        /* Message de confirmation */
         #copyToast {
-            visibility: hidden; min-width: 250px; background-color: var(--primary-gold); color: #000; 
-            text-align: center; border-radius: 4px; padding: 12px; position: fixed; 
-            z-index: 1000; left: 50%; bottom: 30px; font-size: 1em; font-weight: bold; 
+            visibility: hidden; min-width: 250px; background-color: var(--primary-gold); color: #000;
+            text-align: center; border-radius: 4px; padding: 12px; position: fixed;
+            z-index: 1000; left: 50%; bottom: 30px; font-size: 1em; font-weight: bold;
             transform: translateX(-50%); box-shadow: 0 4px 8px rgba(0,0,0,0.3); opacity: 0; transition: opacity 0.3s;
         }
         #copyToast.show { visibility: visible; opacity: 1; }
+
+        /* Boutons d'états colorés + définitions */
+        .conditions-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .cond-chip {
+            font-size: 0.78em; padding: 3px 8px; border-radius: 4px;
+            border: 1px solid var(--border-color); background: var(--bg-input);
+            color: var(--text-light); cursor: pointer; opacity: 0.72;
+            font-weight: 600; transition: 0.15s;
+        }
+        .cond-chip:hover { opacity: 1; }
+        .cond-chip.active {
+            opacity: 1; color: #000; font-weight: bold; border-color: transparent;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.25);
+        }
+        .conditions-defs { display: flex; flex-direction: column; gap: 6px; }
+        .cond-def-item {
+            background-color: rgba(0,0,0,0.2); border: 1px solid var(--border-color);
+            border-left-width: 4px; border-radius: 4px; padding: 8px 10px;
+            font-size: 0.85em; line-height: 1.38;
+        }
+        .cond-def-empty { font-size: 0.82em; opacity: 0.7; font-style: italic; }
+
+        /* Modale Plein Écran */
+        .lightbox-overlay {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
+            display: none; align-items: center; justify-content: center;
+            z-index: 9999; padding: 20px;
+        }
+        .lightbox-overlay.open { display: flex; }
+        .lightbox-content {
+            position: relative; max-width: 92vw; max-height: 92vh;
+            background: var(--bg-panel); border: 2px solid var(--primary-gold);
+            border-radius: 10px; padding: 14px;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+        }
+        .lightbox-title { font-size: 1.15em; font-weight: bold; color: var(--primary-gold); }
+        .lightbox-img { max-width: 84vw; max-height: 78vh; object-fit: contain; border-radius: 6px; background: #111; }
+        .lightbox-close {
+            position: absolute; top: 10px; right: 12px;
+            background: #e63946; color: #fff; border: none; border-radius: 50%;
+            width: 32px; height: 32px; font-size: 1em; cursor: pointer; padding: 0;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    
     <div class="header-flex">
         <h1>⚔️ Daggerheart</h1>
-        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <div class="grid-switcher" role="group" aria-label="Cartes par ligne">
+                <span class="grid-switcher-label">Grille :</span>
+                <button type="button" class="grid-col-btn" data-cols="1" onclick="setCardsPerRow(1)">1</button>
+                <button type="button" class="grid-col-btn" data-cols="2" onclick="setCardsPerRow(2)">2</button>
+                <button type="button" class="grid-col-btn active" data-cols="3" onclick="setCardsPerRow(3)">3</button>
+                <button type="button" class="grid-col-btn" data-cols="4" onclick="setCardsPerRow(4)">4</button>
+                <button type="button" class="grid-col-btn" data-cols="5" onclick="setCardsPerRow(5)">5</button>
+            </div>
             <select id="themeSelect" onchange="changeTheme()" style="width: auto;">
                 <option value="theme-dark">Thème : Sombre</option>
                 <option value="theme-parchment">Thème : Parchemin</option>
@@ -216,7 +287,7 @@
 
     <!-- PORTRAIT ET IDENTITÉ GRAND FORMAT -->
     <div class="grid-auto">
-         <div class="section-panel" style="text-align: center; display: flex; flex-direction: column; justify-content: center; max-width: 150px; margin: 0 auto 10px auto;">
+        <div class="section-panel" style="text-align: center; display: flex; flex-direction: column; justify-content: center; max-width: 150px; margin: 0 auto 10px auto;">
             <img id="imgPortrait" class="portrait-img" src="">
             <input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgPortrait')">
         </div>
@@ -225,14 +296,12 @@
                 <div>
                     <label class="label-large">Nom du Personnage</label>
                     <input type="text" id="charName" class="identity-large" style="margin-bottom: 10px;">
-                    
                     <label class="label-large">Pronoms</label>
                     <input type="text" id="charPronouns" class="identity-large">
                 </div>
                 <div>
                     <label class="label-large">Niveau</label>
                     <input type="number" id="charLevel" value="1" class="identity-large" style="margin-bottom: 10px;">
-                    
                     <label class="label-large">Compétence</label>
                     <div class="stat-box" style="padding: 6px;">
                         <button onclick="modifyValue('charCompetence', -1)" style="padding: 4px 10px; font-size: 1.1em;">-</button>
@@ -248,160 +317,53 @@
     <div class="section-panel">
         <h3 style="text-align: left; margin-top: 0; margin-bottom: 8px;">Caractéristiques</h3>
         <div class="grid-6-strict">
-            <div class="stat-box">
-                <label>Agilité</label>
-                <div class="gauge-compact">
-                    <button onclick="modifyValue('statAgi', -1)">-</button>
-                    <input type="number" id="statAgi" value="0">
-                    <button onclick="modifyValue('statAgi', 1)">+</button>
-                </div>
-            </div>
-            <div class="stat-box">
-                <label>Force</label>
-                <div class="gauge-compact">
-                    <button onclick="modifyValue('statStr', -1)">-</button>
-                    <input type="number" id="statStr" value="0">
-                    <button onclick="modifyValue('statStr', 1)">+</button>
-                </div>
-            </div>
-            <div class="stat-box">
-                <label>Finesse</label>
-                <div class="gauge-compact">
-                    <button onclick="modifyValue('statFin', -1)">-</button>
-                    <input type="number" id="statFin" value="0">
-                    <button onclick="modifyValue('statFin', 1)">+</button>
-                </div>
-            </div>
-            <div class="stat-box">
-                <label>Instinct</label>
-                <div class="gauge-compact">
-                    <button onclick="modifyValue('statIns', -1)">-</button>
-                    <input type="number" id="statIns" value="0">
-                    <button onclick="modifyValue('statIns', 1)">+</button>
-                </div>
-            </div>
-            <div class="stat-box">
-                <label>Présence</label>
-                <div class="gauge-compact">
-                    <button onclick="modifyValue('statPre', -1)">-</button>
-                    <input type="number" id="statPre" value="0">
-                    <button onclick="modifyValue('statPre', 1)">+</button>
-                </div>
-            </div>
-            <div class="stat-box">
-                <label>Savoir</label>
-                <div class="gauge-compact">
-                    <button onclick="modifyValue('statKno', -1)">-</button>
-                    <input type="number" id="statKno" value="0">
-                    <button onclick="modifyValue('statKno', 1)">+</button>
-                </div>
-            </div>
+            <div class="stat-box"><label>Agilité</label><div class="gauge-compact"><button onclick="modifyValue('statAgi', -1)">-</button><input type="number" id="statAgi" value="0"><button onclick="modifyValue('statAgi', 1)">+</button></div></div>
+            <div class="stat-box"><label>Force</label><div class="gauge-compact"><button onclick="modifyValue('statStr', -1)">-</button><input type="number" id="statStr" value="0"><button onclick="modifyValue('statStr', 1)">+</button></div></div>
+            <div class="stat-box"><label>Finesse</label><div class="gauge-compact"><button onclick="modifyValue('statFin', -1)">-</button><input type="number" id="statFin" value="0"><button onclick="modifyValue('statFin', 1)">+</button></div></div>
+            <div class="stat-box"><label>Instinct</label><div class="gauge-compact"><button onclick="modifyValue('statIns', -1)">-</button><input type="number" id="statIns" value="0"><button onclick="modifyValue('statIns', 1)">+</button></div></div>
+            <div class="stat-box"><label>Présence</label><div class="gauge-compact"><button onclick="modifyValue('statPre', -1)">-</button><input type="number" id="statPre" value="0"><button onclick="modifyValue('statPre', 1)">+</button></div></div>
+            <div class="stat-box"><label>Savoir</label><div class="gauge-compact"><button onclick="modifyValue('statKno', -1)">-</button><input type="number" id="statKno" value="0"><button onclick="modifyValue('statKno', 1)">+</button></div></div>
         </div>
     </div>
 
     <!-- JAUGES & DÉFENSE -->
     <div class="section-panel">
-    <h3 style="text-align: left; margin-top: 0; margin-bottom: 8px;">Jauges & Défense</h3>
-    <div class="grid-3-strict">
-        <div class="stat-box"><label>❤️ HP</label><div class="gauge-compact"><button onclick="modifyValue('valHPCurr', -1)">-</button><input type="number" id="valHPCurr" value="6"><button onclick="modifyValue('valHPCurr', 1)">+</button><span class="gauge-separator">/</span><input type="number" id="valHPMax" value="6"></div></div>
-        <div class="stat-box"><label>🧠 Stress</label><div class="gauge-compact"><button onclick="modifyValue('valStressCurr', -1)">-</button><input type="number" id="valStressCurr" value="0"><button onclick="modifyValue('valStressCurr', 1)">+</button><span class="gauge-separator">/</span><input type="number" id="valStressMax" value="5"></div></div>
-        <div class="stat-box"><label>✨ Espoir</label><div class="gauge-compact"><button onclick="modifyValue('valHopeCurr', -1)">-</button><input type="number" id="valHopeCurr" value="2"><button onclick="modifyValue('valHopeCurr', 1)">+</button><span class="gauge-separator">/</span><input type="number" id="valHopeMax" value="5"></div></div>
-    </div>
-    <div class="grid-3-strict" style="margin-bottom: 0;">
-        <div class="stat-box"><label>🏃 Esquive</label><div><button onclick="modifyValue('valEvasion', -1)">-</button><input type="number" id="valEvasion" value="8"><button onclick="modifyValue('valEvasion', 1)">+</button></div></div>
-        <div class="stat-box"><label>🛡️ Armure</label><div class="gauge-compact"><button onclick="modifyValue('valArmorCurr', -1)">-</button><input type="number" id="valArmorCurr" value="0"><button onclick="modifyValue('valArmorCurr', 1)">+</button><span class="gauge-separator">/</span><input type="number" id="valArmorMax" value="3"></div></div>
-        <div class="stat-box"><label>⚖️ Seuils</label><input type="text" id="valThresholds" placeholder="5/10/15"></div>
-    </div>
+        <h3 style="text-align: left; margin-top: 0; margin-bottom: 8px;">Jauges & Défense</h3>
+        <div class="grid-3-strict">
+            <div class="stat-box"><label>❤️ HP</label><div class="gauge-compact"><button onclick="modifyValue('valHPCurr', -1)">-</button><input type="number" id="valHPCurr" value="6"><button onclick="modifyValue('valHPCurr', 1)">+</button><span class="gauge-separator">/</span><input type="number" id="valHPMax" value="6"></div></div>
+            <div class="stat-box"><label>🧠 Stress</label><div class="gauge-compact"><button onclick="modifyValue('valStressCurr', -1)">-</button><input type="number" id="valStressCurr" value="0"><button onclick="modifyValue('valStressCurr', 1)">+</button><span class="gauge-separator">/</span><input type="number" id="valStressMax" value="5"></div></div>
+            <div class="stat-box"><label>✨ Espoir</label><div class="gauge-compact"><button onclick="modifyValue('valHopeCurr', -1)">-</button><input type="number" id="valHopeCurr" value="2"><button onclick="modifyValue('valHopeCurr', 1)">+</button><span class="gauge-separator">/</span><input type="number" id="valHopeMax" value="5"></div></div>
+        </div>
+        <div class="grid-3-strict" style="margin-bottom: 0;">
+            <div class="stat-box"><label>🏃 Esquive</label><div><button onclick="modifyValue('valEvasion', -1)">-</button><input type="number" id="valEvasion" value="8"><button onclick="modifyValue('valEvasion', 1)">+</button></div></div>
+            <div class="stat-box"><label>🛡️ Armure</label><div class="gauge-compact"><button onclick="modifyValue('valArmorCurr', -1)">-</button><input type="number" id="valArmorCurr" value="0"><button onclick="modifyValue('valArmorCurr', 1)">+</button><span class="gauge-separator">/</span><input type="number" id="valArmorMax" value="3"></div></div>
+            <div class="stat-box"><label>⚖️ Seuils</label><input type="text" id="valThresholds" placeholder="5/10/15"></div>
+        </div>
     </div>
 
     <!-- ÉTATS & CONDITIONS (Dépliable) -->
-    <details class="section-panel">
+    <details class="section-panel" open>
         <summary style="cursor: pointer; font-size: 1.2em; font-weight: bold; color: var(--primary-gold); outline: none;">
             🎭 États & Conditions
         </summary>
-        <div style="margin-top: 15px;">
-            <div class="grid-cards">
-                <!-- Slot 1 -->
-                <div class="card" style="justify-content: flex-start;">
-                    <select id="activeState1" style="margin-bottom: 8px;" onchange="updateSelectedState(1)">
-                        <option value="none">-- Aucun État --</option>
-                        <option value="Hidden">Caché</option>
-                        <option value="Restrained">Entravé</option>
-                        <option value="Vulnerable">Vulnérable</option>
-                        <option value="Cloaked">Camouflé</option>
-                        <option value="Corroded">Corrodé</option>
-                        <option value="Distracted">Distrait</option>
-                        <option value="Enraptured">Envoûté</option>       
-                        <option value="Invisible">Invisible</option>
-                        <option value="OnFire">En feu</option>
-                        <option value="Silenced">Réduit au silence</option>
-                        <option value="Spectral">Fantomatique</option>
-                        <option value="Stunned">Étourdi</option>      
-                        <option value="Unstoppable">Inarrêtable</option>                   
-                        <option value="Poisoned">Empoisonné</option>
-                    </select>
-                    <div id="stateContainer1" style="display:none; flex-direction: column; flex-grow: 1;">
-                        <div id="stateDesc1" class="state-desc-box"></div>
-                    </div>
-                </div>
-                <!-- Slot 2 -->
-                <div class="card" style="justify-content: flex-start;">
-                    <select id="activeState2" style="margin-bottom: 8px;" onchange="updateSelectedState(2)">
-                        <option value="none">-- Aucun État --</option>
-                        <option value="Hidden">Caché</option>
-                        <option value="Restrained">Entravé</option>
-                        <option value="Vulnerable">Vulnérable</option>
-                        <option value="Cloaked">Camouflé</option>
-                        <option value="Corroded">Corrodé</option>
-                        <option value="Distracted">Distrait</option>
-                        <option value="Enraptured">Envoûté</option>       
-                        <option value="Invisible">Invisible</option>
-                        <option value="OnFire">En feu</option>
-                        <option value="Silenced">Réduit au silence</option>
-                        <option value="Spectral">Fantomatique</option>
-                        <option value="Stunned">Étourdi</option>      
-                        <option value="Unstoppable">Inarrêtable</option>                   
-                        <option value="Poisoned">Empoisonné</option>
-                    </select>
-                    <div id="stateContainer2" style="display:none; flex-direction: column; flex-grow: 1;">
-                        <div id="stateDesc2" class="state-desc-box"></div>
-                    </div>
-                </div>
-                <!-- Slot 3 -->
-                <div class="card" style="justify-content: flex-start;">
-                    <select id="activeState3" style="margin-bottom: 8px;" onchange="updateSelectedState(3)">
-                        <option value="none">-- Aucun État --</option>
-                        <option value="Hidden">Caché</option>
-                        <option value="Restrained">Entravé</option>
-                        <option value="Vulnerable">Vulnérable</option>
-                        <option value="Cloaked">Camouflé</option>
-                        <option value="Corroded">Corrodé</option>
-                        <option value="Distracted">Distrait</option>
-                        <option value="Enraptured">Envoûté</option>       
-                        <option value="Invisible">Invisible</option>
-                        <option value="OnFire">En feu</option>
-                        <option value="Silenced">Réduit au silence</option>
-                        <option value="Spectral">Fantomatique</option>
-                        <option value="Stunned">Étourdi</option>      
-                        <option value="Unstoppable">Inarrêtable</option>                   
-                        <option value="Poisoned">Empoisonné</option>
-                    </select>
-                    <div id="stateContainer3" style="display:none; flex-direction: column; flex-grow: 1;">
-                        <div id="stateDesc3" class="state-desc-box"></div>
-                    </div>
-                </div>
+        <div style="margin-top: 12px;">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 8px;">
+                <button type="button" onclick="clearPlayerConditions()" style="padding: 3px 8px; font-size: 0.8em; background: var(--bg-input); color: var(--text-light); border: 1px solid var(--border-color);">
+                    Effacer les états
+                </button>
             </div>
+            <div id="playerConditionsChips" class="conditions-chips"></div>
+            <div id="playerConditionsDefs" class="conditions-defs"></div>
         </div>
     </details>
 
-    <!-- EXPÉRIENCES -->
+    <!-- EXPÉRIENCES (Dynamiques) -->
     <div class="section-panel">
-        <h3 style="text-align: left; margin-top: 0; margin-bottom: 8px;">Expériences</h3>
-        <div class="grid-3-strict" style="margin-bottom: 0;">
-            <div class="stat-box" style="display: flex; flex-direction: column; align-items: stretch; gap: 8px;"><div style="display: flex; flex-direction: row; gap: 8px; align-items: center; width: 100%;"><input type="text" id="exp1Name" placeholder="Titre Expérience 1" style="flex: 1;"><input type="number" id="exp1Val" value="2" style="width: 60px; flex-shrink: 0; text-align: center; font-weight: bold;"></div><textarea id="exp1Desc" placeholder="Description..." rows="3" style="width: 100%; resize: vertical;"></textarea></div>
-            <div class="stat-box" style="display: flex; flex-direction: column; align-items: stretch; gap: 8px;"><div style="display: flex; flex-direction: row; gap: 8px; align-items: center; width: 100%;"><input type="text" id="exp2Name" placeholder="Titre Expérience 2" style="flex: 1;"><input type="number" id="exp2Val" value="1" style="width: 60px; flex-shrink: 0; text-align: center; font-weight: bold;"></div><textarea id="exp2Desc" placeholder="Description..." rows="3" style="width: 100%; resize: vertical;"></textarea></div>
-            <div class="stat-box" style="display: flex; flex-direction: column; align-items: stretch; gap: 8px;"><div style="display: flex; flex-direction: row; gap: 8px; align-items: center; width: 100%;"><input type="text" id="exp3Name" placeholder="Titre Expérience 3" style="flex: 1;"><input type="number" id="exp3Val" value="0" style="width: 60px; flex-shrink: 0; text-align: center; font-weight: bold;"></div><textarea id="exp3Desc" placeholder="Description..." rows="3" style="width: 100%; resize: vertical;"></textarea></div>
+        <div class="section-header-flex">
+            <h3 style="margin: 0;">Expériences</h3>
+            <button type="button" class="btn-add-card" onclick="addExperienceCard()">+ Ajouter Expérience</button>
         </div>
+        <div id="experiencesContainer" class="grid-cards"></div>
     </div>
 
     <!-- CARTES DE FONDATION ET CAPACITÉS DE CLASSE -->
@@ -412,10 +374,10 @@
             <div class="card"><input type="text" id="ancestryCardName" class="card-title" placeholder="Ascendance"><img id="imgAncestry" class="card-img-preview" src=""><input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgAncestry')"></div>
             <div class="card"><input type="text" id="communityCardName" class="card-title" placeholder="Communauté"><img id="imgCommunity" class="card-img-preview" src=""><input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgCommunity')"></div>
             <div class="card"><input type="text" id="originCardName" class="card-title" placeholder="Origine"><img id="imgOrigin" class="card-img-preview" src=""><input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgOrigin')"></div>
-            
+
             <!-- DRUIDE : SÉLECTEUR DE FORME -->
             <div class="card card-druid-only" style="justify-content: flex-start;">
-                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
                     <label for="activeAnimalForm" style="margin:0; white-space: nowrap;">Forme Active :</label>
                     <select id="activeAnimalForm" style="flex-grow: 1;" onchange="updateSelectedFormTitle()">
                         <option value="none">Aucune</option>
@@ -483,533 +445,627 @@
         </div>
     </div>
 
-    <!-- CARTES DE DOMAINE -->
+    <!-- CARTES DE DOMAINE (Dynamiques) -->
     <div class="section-panel">
-        <h3>Cartes de Domaine</h3>
-        <div class="grid-cards">
-            <div class="card"><input type="text" id="card1Name" class="card-title" placeholder="Capacité 1"><img id="imgCard1" class="card-img-preview" src=""><input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgCard1')"></div>
-            <div class="card"><input type="text" id="card2Name" class="card-title" placeholder="Capacité 2"><img id="imgCard2" class="card-img-preview" src=""><input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgCard2')"></div>
-            <div class="card"><input type="text" id="card3Name" class="card-title" placeholder="Capacité 3"><img id="imgCard3" class="card-img-preview" src=""><input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgCard3')"></div>
-            <div class="card"><input type="text" id="card4Name" class="card-title" placeholder="Capacité 4"><img id="imgCard4" class="card-img-preview" src=""><input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgCard4')"></div>
-            <div class="card"><input type="text" id="card5Name" class="card-title" placeholder="Capacité 5"><img id="imgCard5" class="card-img-preview" src=""><input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgCard5')"></div>
+        <div class="section-header-flex">
+            <h3 style="margin: 0;">Cartes de Domaine</h3>
+            <button type="button" class="btn-add-card" onclick="addDynamicCard('domain')">+ Ajouter Domaine</button>
         </div>
+        <div id="domainCardsContainer" class="grid-cards"></div>
     </div>
 
-    <!-- INVENTAIRES (Dépliable) -->
-    <details class="section-panel">
+    <!-- INVENTAIRES (Dépliable + Dynamique) -->
+    <details class="section-panel" open>
         <summary style="cursor: pointer; font-size: 1.2em; font-weight: bold; color: var(--primary-gold); outline: none;">
             🎒 Inventaire
         </summary>
-        <div style="margin-top: 15px;">
-            <div class="grid-cards">
-                <div class="card">
-                    <button class="btn-delete-card" onclick="clearCard(this, 'invCard1Name', 'imgInvCard1')" title="Effacer">🗑️</button>
-                    <input type="text" id="invCard1Name" class="card-title" placeholder="Objet 1">
-                    <img id="imgInvCard1" class="card-img-preview" src="">
-                    <input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgInvCard1')">
-                </div>
-                <div class="card">
-                    <button class="btn-delete-card" onclick="clearCard(this, 'invCard2Name', 'imgInvCard2')" title="Effacer">🗑️</button>
-                    <input type="text" id="invCard2Name" class="card-title" placeholder="Objet 2">
-                    <img id="imgInvCard2" class="card-img-preview" src="">
-                    <input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgInvCard2')">
-                </div>
-                <div class="card">
-                    <button class="btn-delete-card" onclick="clearCard(this, 'invCard3Name', 'imgInvCard3')" title="Effacer">🗑️</button>
-                    <input type="text" id="invCard3Name" class="card-title" placeholder="Objet 3">
-                    <img id="imgInvCard3" class="card-img-preview" src="">
-                    <input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgInvCard3')">
-                </div>
-                <div class="card">
-                    <button class="btn-delete-card" onclick="clearCard(this, 'invCard4Name', 'imgInvCard4')" title="Effacer">🗑️</button>
-                    <input type="text" id="invCard4Name" class="card-title" placeholder="Objet 4">
-                    <img id="imgInvCard4" class="card-img-preview" src="">
-                    <input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgInvCard4')">
-                </div>
-                <div class="card">
-                    <button class="btn-delete-card" onclick="clearCard(this, 'invCard5Name', 'imgInvCard5')" title="Effacer">🗑️</button>
-                    <input type="text" id="invCard5Name" class="card-title" placeholder="Objet 5">
-                    <img id="imgInvCard5" class="card-img-preview" src="">
-                    <input type="file" accept="image/*" class="file-input" onchange="loadImage(event, 'imgInvCard5')">
-                </div>
+        <div style="margin-top: 12px;">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+                <button type="button" class="btn-add-card" onclick="addDynamicCard('inventory')">+ Ajouter Objet</button>
             </div>
+            <div id="inventoryCardsContainer" class="grid-cards"></div>
         </div>
     </details>
-
-    <!-- SAC & Notes -->
-    <div class="section-panel">
-        <h3 style="text-align: left; margin-top: 0;">🎒 Sac & Notes</h3>
-        <div class="grid-auto">
-            <div><label>Inventaire & Objets</label><textarea id="invSlots" rows="4"></textarea></div>
-            <div><label>Or & Richesses</label><input type="text" id="invGold"><label style="margin-top:5px;">Notes de campagne</label><textarea id="adventureNotes" rows="2" placeholder="Notes de campagne..."></textarea></div>
-        </div>
-    </div>
 
     <!-- MONTÉE DE NIVEAU (Dépliable) -->
     <details class="section-panel">
         <summary style="cursor: pointer; font-size: 1.2em; font-weight: bold; color: var(--primary-gold); outline: none;">
             📈 Montée de Niveau
         </summary>
-        
         <div class="level-up-container">
-            <!-- PALIER 2 -->
             <div class="level-tier">
-                <div class="tier-header">PALIER 2 : NIVEAUX 2–4</div>
-                <div class="tier-intro">Au niveau 2, gagnez une Expérience supplémentaire à +2 et gagnez un bonus de +1 à votre Compétence.</div>
-                <div class="tier-sub">Choisissez deux options dans la liste ci-dessous et cochez-les.</div>
-                
-                <!-- Option 1 avec les 6 traits -->
-                <div class="tier-option" style="flex-direction: column;">
-                    <div style="display: flex; gap: 8px; align-items: flex-start;">
-                        <div class="tier-boxes"><input type="checkbox" id="lvl2_cb_trait1"><input type="checkbox" id="lvl2_cb_trait2"><input type="checkbox" id="lvl2_cb_trait3"></div>
-                        <label class="cb-label" for="lvl2_cb_trait1">Gagnez un bonus de +1 à deux traits de personnage non cochés et cochez-les.</label>
-                    </div>
-                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding-left: 25px; margin-top: 2px;">
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl2_trait_agi"> Agilité</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl2_trait_fin"> Finesse</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl2_trait_ins"> Instinct</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl2_trait_pre"> Présence</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl2_trait_kno"> Savoir</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl2_trait_str"> Force</label>
-                    </div>
-                </div>
-
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl2_cb_hp1"><input type="checkbox" id="lvl2_cb_hp2"></div><label class="cb-label" for="lvl2_cb_hp1">Gagnez de façon permanente un emplacement de point de Blessure.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl2_cb_str1"><input type="checkbox" id="lvl2_cb_str2"></div><label class="cb-label" for="lvl2_cb_str1">Gagnez de façon permanente un emplacement de Stress.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl2_cb_exp1"><input type="checkbox" id="lvl2_cb_exp2"></div><label class="cb-label" for="lvl2_cb_exp1">Gagnez de façon permanente un bonus de +1 à deux Expériences.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl2_cb_dom1"></div><label class="cb-label" for="lvl2_cb_dom1">Choisissez une carte de domaine supplémentaire de votre niveau ou de niveau inférieur dans un domaine auquel vous avez accès (jusqu'au niveau 4).</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl2_cb_esq1"></div><label class="cb-label" for="lvl2_cb_esq1">Gagnez de façon permanente un bonus de +1 à votre Esquive.</label></div>
-                
-                <div class="tier-footer">Mettez à jour votre niveau et ajustez vos seuils de dégâts en conséquence. Prenez une carte de domaine supplémentaire de votre niveau ou de niveau inférieur dans un domaine auquel vous avez accès.</div>
+                <div class="tier-header">PALIER 1 (Niveaux 2 à 4)</div>
+                <div class="tier-intro">À chaque passage de niveau, choisissez deux options ou cochez une option à deux cases.</div>
+                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl_t1_1"></div><label for="lvl_t1_1">+1 à deux caractéristiques non marquées.</label></div>
+                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl_t1_2"></div><label for="lvl_t1_2">+1 slot de Blessure permanent.</label></div>
+                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl_t1_3"></div><label for="lvl_t1_3">+1 slot de Stress permanent.</label></div>
+                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl_t1_4"><input type="checkbox" id="lvl_t1_4b"></div><label for="lvl_t1_4">+1 à l'Esquive.</label></div>
+                <div class="tier-footer">Notez vos gains sur votre fiche et mettez à jour votre Compétence si nécessaire.</div>
             </div>
-
-            <!-- PALIER 3 -->
             <div class="level-tier">
-                <div class="tier-header">PALIER 3 : NIVEAUX 5–7</div>
-                <div class="tier-intro">Au niveau 5, gagnez une Expérience supplémentaire à +2 et effacez toutes les coches sur les traits de personnage. Gagnez ensuite un bonus de +1 à votre Compétence.</div>
-                <div class="tier-sub">Choisissez deux options dans la liste ci-dessous (ou toute option d'un palier précédent) et cochez-les.</div>
-                
-                <!-- Option 1 avec les 6 traits -->
-                <div class="tier-option" style="flex-direction: column;">
-                    <div style="display: flex; gap: 8px; align-items: flex-start;">
-                        <div class="tier-boxes"><input type="checkbox" id="lvl3_cb_trait1"><input type="checkbox" id="lvl3_cb_trait2"><input type="checkbox" id="lvl3_cb_trait3"></div>
-                        <label class="cb-label" for="lvl3_cb_trait1">Gagnez un bonus de +1 à deux traits de personnage non cochés et cochez-les.</label>
-                    </div>
-                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding-left: 25px; margin-top: 2px;">
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl3_trait_agi"> Agilité</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl3_trait_fin"> Finesse</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl3_trait_ins"> Instinct</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl3_trait_pre"> Présence</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl3_trait_kno"> Savoir</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl3_trait_str"> Force</label>
-                    </div>
-                </div>
-
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl3_cb_hp1"><input type="checkbox" id="lvl3_cb_hp2"></div><label class="cb-label" for="lvl3_cb_hp1">Gagnez de façon permanente un emplacement de point de Blessure.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl3_cb_str1"><input type="checkbox" id="lvl3_cb_str2"></div><label class="cb-label" for="lvl3_cb_str1">Gagnez de façon permanente un emplacement de Stress.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl3_cb_exp1"></div><label class="cb-label" for="lvl3_cb_exp1">Gagnez de façon permanente un bonus de +1 à deux Expériences.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl3_cb_dom1"></div><label class="cb-label" for="lvl3_cb_dom1">Choisissez une carte de domaine supplémentaire de votre niveau ou de niveau inférieur dans un domaine auquel vous avez accès (jusqu'au niveau 7).</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl3_cb_esq1"></div><label class="cb-label" for="lvl3_cb_esq1">Gagnez de façon permanente un bonus de +1 à votre Esquive.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl3_cb_sub1"></div><label class="cb-label" for="lvl3_cb_sub1">Prenez une carte de sous-classe améliorée. Rayez ensuite l'option de Multiclassage pour ce palier.</label></div>
-                <div class="tier-option"><div class="tier-boxes" style="flex-direction: column;"><input type="checkbox" id="lvl3_cb_comp1"><input type="checkbox" id="lvl3_cb_comp2"></div><label class="cb-label" style="display:flex; align-items:center;" for="lvl3_cb_comp1">Augmentez votre Compétence de +1.</label></div>
-                <div class="tier-option"><div class="tier-boxes" style="flex-direction: column;"><input type="checkbox" id="lvl3_cb_multi1"><input type="checkbox" id="lvl3_cb_multi2"></div><label class="cb-label" for="lvl3_cb_multi1">Multiclassage. Choisissez une classe supplémentaire pour votre personnage, puis rayez l'option inutilisée « Prenez une carte de sous-classe améliorée » et l'autre option de Multiclassage de cette fiche.</label></div>
-                
-                <div class="tier-footer">Mettez à jour votre niveau et ajustez vos seuils de dégâts en conséquence. Prenez une carte de domaine supplémentaire de votre niveau ou de niveau inférieur dans un domaine auquel vous avez accès.</div>
+                <div class="tier-header">PALIER 2 (Niveaux 5 à 7)</div>
+                <div class="tier-sub">Inclut les options du Palier 1.</div>
+                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl_t2_1"></div><label for="lvl_t2_1">+1 à la Compétence.</label></div>
+                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl_t2_2"></div><label for="lvl_t2_2">Nouvelle carte de Domaine.</label></div>
+                <div class="tier-footer">Réinitialisez les marques de caractéristiques à chaque palier.</div>
             </div>
-
-            <!-- PALIER 4 -->
             <div class="level-tier">
-                <div class="tier-header">PALIER 4 : NIVEAUX 8–10</div>
-                <div class="tier-intro">Au niveau 8, gagnez une Expérience supplémentaire à +2 et effacez toutes les coches sur les traits de personnage. Gagnez ensuite un bonus de +1 à votre Compétence.</div>
-                <div class="tier-sub">Choisissez deux options dans la liste ci-dessous (ou toute option d'un palier précédent) et cochez-les.</div>
-                
-                <!-- Option 1 avec les 6 traits -->
-                <div class="tier-option" style="flex-direction: column;">
-                    <div style="display: flex; gap: 8px; align-items: flex-start;">
-                        <div class="tier-boxes"><input type="checkbox" id="lvl4_cb_trait1"><input type="checkbox" id="lvl4_cb_trait2"><input type="checkbox" id="lvl4_cb_trait3"></div>
-                        <label class="cb-label" for="lvl4_cb_trait1">Gagnez un bonus de +1 à deux traits de personnage non cochés et cochez-les.</label>
-                    </div>
-                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding-left: 25px; margin-top: 2px;">
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl4_trait_agi"> Agilité</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl4_trait_fin"> Finesse</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl4_trait_ins"> Instinct</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl4_trait_pre"> Présence</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl4_trait_kno"> Savoir</label>
-                        <label style="font-weight:normal; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="lvl4_trait_str"> Force</label>
-                    </div>
-                </div>
-
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl4_cb_hp1"><input type="checkbox" id="lvl4_cb_hp2"></div><label class="cb-label" for="lvl4_cb_hp1">Gagnez de façon permanente un emplacement de point de Blessure.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl4_cb_str1"><input type="checkbox" id="lvl4_cb_str2"></div><label class="cb-label" for="lvl4_cb_str1">Gagnez de façon permanente un emplacement de Stress.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl4_cb_exp1"></div><label class="cb-label" for="lvl4_cb_exp1">Gagnez de façon permanente un bonus de +1 à deux Expériences.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl4_cb_dom1"></div><label class="cb-label" for="lvl4_cb_dom1">Choisissez une carte de domaine supplémentaire de votre niveau ou de niveau inférieur dans un domaine auquel vous avez accès.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl4_cb_esq1"></div><label class="cb-label" for="lvl4_cb_esq1">Gagnez de façon permanente un bonus de +1 à votre Esquive.</label></div>
-                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl4_cb_sub1"></div><label class="cb-label" for="lvl4_cb_sub1">Prenez une carte de sous-classe améliorée. Rayez ensuite l'option de Multiclassage pour ce palier.</label></div>
-                <div class="tier-option"><div class="tier-boxes" style="flex-direction: column;"><input type="checkbox" id="lvl4_cb_comp1"><input type="checkbox" id="lvl4_cb_comp2"></div><label class="cb-label" style="display:flex; align-items:center;" for="lvl4_cb_comp1">Augmentez votre Compétence de +1.</label></div>
-                <div class="tier-option"><div class="tier-boxes" style="flex-direction: column;"><input type="checkbox" id="lvl4_cb_multi1"><input type="checkbox" id="lvl4_cb_multi2"></div><label class="cb-label" for="lvl4_cb_multi1">Multiclassage. Choisissez une classe supplémentaire pour votre personnage, puis rayez l'option inutilisée « Prenez une carte de sous-classe améliorée » et l'autre option de Multiclassage de cette fiche.</label></div>
-                
-                <div class="tier-footer">Mettez à jour votre niveau et ajustez vos seuils de dégâts en conséquence. Prenez une carte de domaine supplémentaire de votre niveau ou de niveau inférieur dans un domaine auquel vous avez accès.</div>
+                <div class="tier-header">PALIER 3 (Niveaux 8 à 10)</div>
+                <div class="tier-sub">Inclut les options des Paliers 1 et 2.</div>
+                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl_t3_1"></div><label for="lvl_t3_1">+1 à deux caractéristiques non marquées.</label></div>
+                <div class="tier-option"><div class="tier-boxes"><input type="checkbox" id="lvl_t3_2"></div><label for="lvl_t3_2">Nouvelle carte de Domaine.</label></div>
+                <div class="tier-footer">Niveau maximum : 10.</div>
             </div>
         </div>
     </details>
+</div>
 
-    <div id="copyToast">Texte copié ! Ouvrez un document vide et faites Ctrl+V</div>
+<div id="copyToast">Copié !</div>
 
+<!-- MODALE PLEIN ÉCRAN -->
+<div id="pjLightbox" class="lightbox-overlay" onclick="if(event.target===this) closePjLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+        <button type="button" class="lightbox-close" onclick="closePjLightbox()">✕</button>
+        <div id="pjLightboxTitle" class="lightbox-title"></div>
+        <img id="pjLightboxImg" class="lightbox-img" src="">
+    </div>
 </div>
 
 <script>
-    // --- INITIALISATION DES DONNÉES COMPLEXES ---
-	let formsData = {
-		form1: { name: "Ami Domestique", img: "" }, 
-		form2: { name: "Brouteur Agile", img: "" },
-		form3: { name: "Eclaireur Agile", img: "" }, 
-		form4: { name: "Eclaireur Aquatique", img: "" },
-		form5: { name: "Prédateur de Meute", img: "" }, 
-		form6: { name: "Traqueur Arachnide", img: "" },
-		form7: { name: "Sentinelle Blindée", img: "" }, 
-		form8: { name: "Grand Marcheur", img: "" },
-		form9: { name: "Prédateur Bondissant", img: "" }, 
-		form10: { name: "Bête Ailée", img: "" },
-		form11: { name: "Bête Puissante", img: "" }, 
-		form12: { name: "Serpent Frappeur", img: "" }
-	};
-    
-    // Données des États (Conditions) - INSEREZ VOS TEXTES ICI
-    let statesData = {
-        Hidden: { name: "Caché", desc: "Tant que vous êtes hors de vue de tous vos adversaires et qu'ils ignorent où vous vous trouvez, vous subissez la condition Caché. Tant que vous êtes Caché, tous les jets effectués contre vous ont un désavantage. Dès qu'un adversaire se déplace à un endroit d'où il pourrait vous voir, que vous entrez dans sa ligne de vue, ou que vous effectuez une attaque, vous n'êtes plus Caché." },
-        Restrained: { name: "Entravé", desc: "Lorsque vous subissez la condition Entravé, vous ne pouvez plus vous déplacer jusqu'à ce que cette condition soit dissipée, mais vous pouvez toujours effectuer des actions depuis votre position actuelle." },
-        Vulnerable: { name: "Vulnérable", desc: "Lorsque vous subissez la condition Vulnérable, tous les jets qui vous ciblent bénéficient d'un avantage." },
-        Cloaked: { name: "Camouflé", desc: "En plus de la condition Caché, tant que vous êtes Camouflé, vous demeurez invisible si vous restez immobile lorsqu'un adversaire se déplace vers un endroit d'où il pourrait normalement vous voir. Dès que vous entrez dans la ligne de vue d'un adversaire (ou vous déplacez au sein de celle-ci) ou que vous effectuez une attaque, vous n'êtes plus Camouflé." },
-        Corroded: { name: "Corrodé", desc: "Lorsque vous subissez la condition Corrodé, vous subissez un malus de -1 à votre Difficulté pour chaque tranche de 2 Stress dépensés par la source de la corrosion. Cette condition est cumulable." },
-        Distracted: { name: "Distrait", desc: "Lorsque vous subissez la condition Distrait, vous subissez un malus de -2 à votre Difficulté." },
-        Enraptured: { name: "Envoûté", desc: "Lorsque vous subissez la condition Envoûté, votre attention est fixée sur la source de votre ravissement, ce qui restreint votre champ de vision et étouffe tout son à l'exception de sa voix." },
-        Invisible: { name: "Invisible", desc: "Lorsque vous subissez la condition Invisible, vous ne pouvez pas être vu, sauf par des moyens magiques, et les jets d'attaque contre vous sont effectués avec un désavantage. Placez sur cette carte un nombre de jetons égal à la valeur indiquée dans la source qui a provoqué cette condition. Lorsque vous effectuez une action, dépensez un jeton de cette carte. Une fois que l'action qui a dépensé le dernier jeton est résolue, vous n'êtes plus Invisible." },
-        OnFire: { name: "En feu", desc: "Lorsque vous subissez la condition En feu, vous devez subir 2d6 de dégâts magiques supplémentaires si vous êtes toujours En feu à la fin de votre action." },
-        Silenced: { name: "Réduit au silence", desc: "Lorsque vous subissez la condition Réduit au silence, vous ne pouvez faire aucun bruit et ne pouvez lancer aucun sort." },      
-        Spectral: { name: "Fantomatique", desc: "Lorsque vous subissez la condition Fantomatique, vous êtes immunisé contre les dégâts physiques, et vous pouvez léviter et traverser les objets solides. Les autres créatures peuvent toujours vous voir tant que vous êtes sous cette forme. Vous restez Spectral jusqu'à ce que vous effectuiez un jet d'action ciblant une autre créature." },
-        Stunned: { name: "Étourdi", desc: "Lorsque vous subissez la condition Étourdi, vous ne pouvez pas utiliser de réactions et ne pouvez entreprendre aucune autre action tant que vous n'avez pas dissipé cette condition." },
-        Unstoppable: { name: "Inarrêtable", desc: "Lorsque vous subissez la condition Inarrêtable, vous placez un Dé Inarrêtable, commençant à 1, sur cette carte. Après avoir effectué un jet de dégâts qui inflige 1 PV ou plus à une cible, augmentez la valeur du dé. Vous obtenez les avantages suivants : - Réduisez le seuil de dégâts physiques de un. - Ajoutez la valeur du Dé Inarrêtable à votre jet de dégâts. - Vous ne pouvez pas être Entravé ni Vulnérable. La condition Inarrêtable prend fin si le dé devait dépasser sa valeur maximale." },
-        Poisoned: { name: "Empoisonné", desc: "Lorsque vous subissez la condition Empoisonné, vous devez lancer un d6 à chaque fois avant d'effectuer un jet d'action. Sur un résultat de 4 ou moins, vous marquez un Stress. Pour vous débarrasser de la condition Empoisonné, vous devez vous reposer ou réussir un jet de Connaissance (16)." },   
-    };
+    const PJ_STORAGE_KEY = "daggerheart_pj_sheet_v3";
 
-    let prayerDiceData = [];
+    const PLAYER_CONDITIONS = [
+        { key: "Hidden", label: "Caché", color: "#94a3b8", desc: "Hors de vue des ennemis ; les attaques contre vous ont un désavantage ou nécessitent d'être repéré." },
+        { key: "Restrained", label: "Entravé", color: "#f59e0b", desc: "Impossible de vous déplacer librement ; les actions physiques dépendant du mouvement sont limitées." },
+        { key: "Vulnerable", label: "Vulnérable", color: "#fb7185", desc: "Les jets d'attaque contre vous bénéficient d'un avantage." },
+        { key: "Cloaked", label: "Camouflé", color: "#6ee7b7", desc: "Difficile à distinguer de votre environnement tant que vous restez discret." },
+        { key: "Corroded", label: "Corrodé", color: "#a3e635", desc: "Votre armure ou équipement subit une altération ou une réduction d'efficacité." },
+        { key: "Distracted", label: "Distrait", color: "#fde047", desc: "Votre attention est détournée ; difficulté accrue sur la perception et la réaction." },
+        { key: "Enraptured", label: "Envoûté", color: "#f472b6", desc: "Captivé par une source ou une créature ; actions hostiles envers elle bloquées ou limitées." },
+        { key: "Invisible", label: "Invisible", color: "#e2e8f0", desc: "Impossible à voir à l'œil nu ; les autres effets (son, traces) peuvent trahir votre position." },
+        { key: "OnFire", label: "En feu", color: "#fb923c", desc: "Vous brûlez ; risque de dégâts répétés ou de stress tant que l'état n'est pas éteint." },
+        { key: "Silenced", label: "Silence", color: "#c084fc", desc: "Impossible de parler ou d'utiliser des capacités nécessitant la voix." },
+        { key: "Spectral", label: "Fantôme", color: "#67e8f9", desc: "Forme éthérée ; certains obstacles physiques ou attaques non magiques n'ont plus d'effet complet." },
+        { key: "Stunned", label: "Étourdi", color: "#facc15", desc: "Désorienté ; impossible d'agir normalement tant que l'état n'est pas dissipé." },
+        { key: "Unstoppable", label: "Inarrêtable", color: "#ef4444", desc: "Résiste aux repoussements et aux entraves légères pendant la durée de l'effet." },
+        { key: "Poisoned", label: "Empoisonné", color: "#4ade80", desc: "Subit les effets d'un poison ; malus ou dégâts progressifs selon la scène." }
+    ];
 
-    // --- GESTION DU THÈME ---
+    let currentCardsPerRow = 3;
+    let activePlayerConditions = [];
+    let druidFormsData = {};
+    let experiences = [
+        { name: "", val: 2, desc: "" },
+        { name: "", val: 1, desc: "" },
+        { name: "", val: 0, desc: "" }
+    ];
+    let domainCards = [
+        { name: "", img: "" },
+        { name: "", img: "" },
+        { name: "", img: "" },
+        { name: "", img: "" },
+        { name: "", img: "" }
+    ];
+    let inventoryCards = [
+        { name: "", img: "" },
+        { name: "", img: "" },
+        { name: "", img: "" }
+    ];
+
+    const FIELD_IDS = [
+        "charName", "charPronouns", "charLevel", "charCompetence",
+        "statAgi", "statStr", "statFin", "statIns", "statPre", "statKno",
+        "valHPCurr", "valHPMax", "valStressCurr", "valStressMax", "valHopeCurr", "valHopeMax",
+        "valEvasion", "valArmorCurr", "valArmorMax", "valThresholds",
+        "classCardName", "ancestryCardName", "communityCardName", "originCardName",
+        "wpn1Name", "wpn2Name", "armorName",
+        "activeAnimalForm", "activeFormName", "seraphinTrait"
+    ];
+
+    const IMAGE_IDS = [
+        "imgPortrait", "imgClass", "imgAncestry", "imgCommunity", "imgOrigin",
+        "imgActiveForm", "imgWpn1", "imgWpn2", "imgArmor"
+    ];
+
+    const CHECKBOX_IDS = ["lvl_t1_1", "lvl_t1_2", "lvl_t1_3", "lvl_t1_4", "lvl_t1_4b", "lvl_t2_1", "lvl_t2_2", "lvl_t3_1", "lvl_t3_2"];
+
+    function escapeHtml(str) {
+        return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    /* Grille 1 à 5 cartes par ligne (style MJ) */
+    function setCardsPerRow(cols, skipSave = false) {
+        const parsed = Math.min(5, Math.max(1, parseInt(cols, 10) || 3));
+        currentCardsPerRow = parsed;
+        document.documentElement.style.setProperty("--cards-per-row", String(parsed));
+        document.querySelectorAll(".grid-col-btn").forEach(btn => {
+            btn.classList.toggle("active", Number(btn.dataset.cols) === parsed);
+        });
+        if (!skipSave) saveLocal();
+    }
+
     function changeTheme() {
-        document.body.className = document.getElementById('themeSelect').value;
+        const theme = document.getElementById("themeSelect").value;
+        document.body.className = theme === "theme-dark" ? "" : theme;
+        saveLocal();
     }
 
-    // --- FONCTION GLOBALE POUR +/- DES JAUGES ---
     function modifyValue(id, delta) {
-        const input = document.getElementById(id);
-        if (input) { input.value = parseInt(input.value || 0) + delta; }
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.value = (parseInt(el.value, 10) || 0) + delta;
+        saveLocal();
     }
 
-    // --- GESTION DES IMAGES ---
     function loadImage(event, imgId) {
         const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const imgTag = document.getElementById(imgId);
-                imgTag.src = e.target.result;
-                imgTag.style.display = 'block';
-                saveCurrentForm();
-            }
-            reader.readAsDataURL(file);
-        }
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            setImageSrc(imgId, e.target.result);
+            saveCurrentForm();
+            saveLocal();
+        };
+        reader.readAsDataURL(file);
     }
 
-    // --- SUPPRESSION DE CARTE (Nom + Image) ---
-    function clearCard(btnElement, textInputId, imageId) {
-        document.getElementById(textInputId).value = '';
-        const img = document.getElementById(imageId);
-        img.src = '';
-        img.style.display = 'none';
-        const fileInput = btnElement.parentElement.querySelector('.file-input');
-        if (fileInput) { fileInput.value = ''; }
-    }
-
-    // --- GESTION ÉTATS & CONDITIONS ---
-    function updateSelectedState(slotId) {
-        const select = document.getElementById('activeState' + slotId);
-        const container = document.getElementById('stateContainer' + slotId);
-        const stateId = select.value;
-        
-        if (stateId === "none" || !statesData[stateId]) {
-            container.style.display = 'none';
+    function setImageSrc(imgId, src) {
+        const img = document.getElementById(imgId);
+        if (!img) return;
+        if (src) {
+            img.src = src;
+            img.style.display = "block";
         } else {
-            container.style.display = 'flex';
-            document.getElementById('stateDesc' + slotId).innerText = statesData[stateId].desc || "";
+            img.removeAttribute("src");
+            img.style.display = "none";
         }
     }
 
-    // --- GESTION DRUIDE ---
-	function saveCurrentForm() {
-		const activeId = document.getElementById('activeAnimalForm').value;
-		if (activeId !== "none") {
-			if (!formsData[activeId]) { formsData[activeId] = { name: "", img: "" }; }
-			const nameInput = document.getElementById('activeFormName');
-			const imgInput = document.getElementById('imgActiveForm');
-			if (nameInput) formsData[activeId].name = nameInput.value;
-			if (imgInput) formsData[activeId].img = imgInput.src;
-		}
-	}
-
-    function updateSelectedFormTitle() {
-        const select = document.getElementById('activeAnimalForm');
-        const container = document.getElementById('animalFormsContainer');
-        const formId = select.value;
-        
-        if (formId === "none") {
-            container.style.display = 'none';
-        } else {
-            container.style.display = 'block';
-            document.getElementById('activeFormName').value = formsData[formId].name || "";
-            const img = document.getElementById('imgActiveForm');
-            img.src = formsData[formId].img || "";
-            img.style.display = formsData[formId].img ? 'block' : 'none';
-        }
+    function clearCard(btn, inputId, imgId) {
+        const input = document.getElementById(inputId);
+        if (input) input.value = "";
+        setImageSrc(imgId, "");
+        saveLocal();
     }
 
-    // --- GESTION SÉRAPHIN (Dés de Prières) ---
-    function rollPrayerDice() {
-        const traitValue = parseInt(document.getElementById('seraphinTrait').value || 0);
-        prayerDiceData = [];
-        for (let i = 0; i < traitValue; i++) {
-            prayerDiceData.push({ value: Math.floor(Math.random() * 4) + 1, used: false });
-        }
-        renderPrayerDice();
-    }
-
-    function togglePrayerDie(index) {
-        if (prayerDiceData[index]) {
-            prayerDiceData[index].used = !prayerDiceData[index].used;
-            renderPrayerDice();
-        }
-    }
-
-    function renderPrayerDice() {
-        const container = document.getElementById('prayerDiceContainer');
-        container.innerHTML = '';
-        prayerDiceData.forEach((die, index) => {
-            const dieDiv = document.createElement('div');
-            dieDiv.className = 'prayer-die' + (die.used ? ' used' : '');
-            dieDiv.innerText = die.value;
-            dieDiv.onclick = () => togglePrayerDie(index);
-            container.appendChild(dieDiv);
+    /* --- EXPÉRIENCES DYNAMIQUES --- */
+    function renderExperiences() {
+        const wrap = document.getElementById("experiencesContainer");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        experiences.forEach((exp, idx) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <button type="button" class="btn-delete-card" onclick="removeExperienceCard(${idx})" title="Supprimer">🗑️</button>
+                <div class="exp-card-head">
+                    <input type="text" value="${escapeHtml(exp.name)}" placeholder="Titre Expérience ${idx + 1}"
+                           oninput="experiences[${idx}].name = this.value; saveLocal();">
+                    <input type="number" class="exp-val-input" value="${escapeHtml(exp.val)}"
+                           oninput="experiences[${idx}].val = this.value; saveLocal();">
+                </div>
+                <textarea placeholder="Description..." rows="3"
+                          oninput="experiences[${idx}].desc = this.value; saveLocal();">${escapeHtml(exp.desc)}</textarea>
+            `;
+            wrap.appendChild(card);
         });
     }
+    function addExperienceCard() {
+        experiences.push({ name: "", val: 0, desc: "" });
+        renderExperiences();
+        saveLocal();
+    }
+    function removeExperienceCard(idx) {
+        experiences.splice(idx, 1);
+        renderExperiences();
+        saveLocal();
+    }
 
-    // --- EXPORT / IMPORT JSON ---
-    const textFields = [
-        "themeSelect", "charName", "charPronouns", "charLevel", "charCompetence",
-        "statAgi", "statFin", "statIns", "statPre", "statKno", "statStr", 
-        "valHPCurr", "valHPMax", "valStressCurr", "valStressMax", "valHopeCurr", "valHopeMax", 
-        "valArmorCurr", "valArmorMax", "valEvasion", "valThresholds", 
-        "exp1Name", "exp1Val", "exp1Desc", "exp2Name", "exp2Val", "exp2Desc", "exp3Name", "exp3Val", "exp3Desc", 
-        "classCardName", "ancestryCardName", "communityCardName", "originCardName", 
-        "wpn1Name", "wpn2Name", "armorName", 
-        "card1Name", "card2Name", "card3Name", "card4Name", "card5Name", 
-        "invSlots", "invGold", "adventureNotes", "activeAnimalForm", "seraphinTrait",
-        "activeState1", "activeState2", "activeState3",
-        "invCard1Name", "invCard2Name", "invCard3Name", "invCard4Name", "invCard5Name",
-        "lvl2_cb_trait1", "lvl2_cb_trait2", "lvl2_cb_trait3", "lvl2_cb_hp1", "lvl2_cb_hp2", "lvl2_cb_str1", "lvl2_cb_str2", "lvl2_cb_exp1", "lvl2_cb_exp2", "lvl2_cb_dom1", "lvl2_cb_esq1",
-        "lvl2_trait_agi", "lvl2_trait_fin", "lvl2_trait_ins", "lvl2_trait_pre", "lvl2_trait_kno", "lvl2_trait_str",
-        "lvl3_cb_trait1", "lvl3_cb_trait2", "lvl3_cb_trait3", "lvl3_cb_hp1", "lvl3_cb_hp2", "lvl3_cb_str1", "lvl3_cb_str2", "lvl3_cb_exp1", "lvl3_cb_dom1", "lvl3_cb_esq1", "lvl3_cb_sub1", "lvl3_cb_comp1", "lvl3_cb_comp2", "lvl3_cb_multi1", "lvl3_cb_multi2",
-        "lvl3_trait_agi", "lvl3_trait_fin", "lvl3_trait_ins", "lvl3_trait_pre", "lvl3_trait_kno", "lvl3_trait_str",
-        "lvl4_cb_trait1", "lvl4_cb_trait2", "lvl4_cb_trait3", "lvl4_cb_hp1", "lvl4_cb_hp2", "lvl4_cb_str1", "lvl4_cb_str2", "lvl4_cb_exp1", "lvl4_cb_dom1", "lvl4_cb_esq1", "lvl4_cb_sub1", "lvl4_cb_comp1", "lvl4_cb_comp2", "lvl4_cb_multi1", "lvl4_cb_multi2",
-        "lvl4_trait_agi", "lvl4_trait_fin", "lvl4_trait_ins", "lvl4_trait_pre", "lvl4_trait_kno", "lvl4_trait_str"
-    ];
-    
-    const imageIds = [
-        "imgPortrait", "imgClass", "imgAncestry", "imgCommunity", "imgOrigin", 
-        "imgWpn1", "imgWpn2", "imgArmor", 
-        "imgCard1", "imgCard2", "imgCard3", "imgCard4", "imgCard5",
-        "imgInvCard1", "imgInvCard2", "imgInvCard3", "imgInvCard4", "imgInvCard5"
-    ];
+    /* --- CARTES DE DOMAINE & INVENTAIRE DYNAMIQUES --- */
+    function renderDynamicCards(type) {
+        const isDomain = type === "domain";
+        const arr = isDomain ? domainCards : inventoryCards;
+        const wrap = document.getElementById(isDomain ? "domainCardsContainer" : "inventoryCardsContainer");
+        const placeholderPrefix = isDomain ? "Capacité" : "Objet";
+        if (!wrap) return;
+
+        wrap.innerHTML = "";
+        arr.forEach((item, idx) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            const imgSrc = item.img || "";
+            card.innerHTML = `
+                <button type="button" class="btn-zoom-card" onclick="openDynamicZoom('${type}', ${idx})" title="Plein écran">🔍</button>
+                <button type="button" class="btn-delete-card" onclick="removeDynamicCard('${type}', ${idx})" title="Supprimer">🗑️</button>
+                <input type="text" class="card-title" value="${escapeHtml(item.name)}" placeholder="${placeholderPrefix} ${idx + 1}"
+                       oninput="updateDynamicTitle('${type}', ${idx}, this.value)">
+                <img class="card-img-preview" src="${imgSrc}" style="display:${imgSrc ? "block" : "none"};"
+                     onclick="openDynamicZoom('${type}', ${idx})">
+                <input type="file" accept="image/*" class="file-input" onchange="loadDynamicImage(event, '${type}', ${idx})">
+            `;
+            wrap.appendChild(card);
+        });
+    }
+    function addDynamicCard(type) {
+        (type === "domain" ? domainCards : inventoryCards).push({ name: "", img: "" });
+        renderDynamicCards(type);
+        saveLocal();
+    }
+    function removeDynamicCard(type, idx) {
+        (type === "domain" ? domainCards : inventoryCards).splice(idx, 1);
+        renderDynamicCards(type);
+        saveLocal();
+    }
+    function updateDynamicTitle(type, idx, val) {
+        const arr = type === "domain" ? domainCards : inventoryCards;
+        if (arr[idx]) arr[idx].name = val;
+        saveLocal();
+    }
+    function loadDynamicImage(event, type, idx) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            const arr = type === "domain" ? domainCards : inventoryCards;
+            if (arr[idx]) arr[idx].img = e.target.result;
+            renderDynamicCards(type);
+            saveLocal();
+        };
+        reader.readAsDataURL(file);
+    }
+    function openDynamicZoom(type, idx) {
+        const arr = type === "domain" ? domainCards : inventoryCards;
+        const item = arr[idx];
+        if (!item || !item.img) return;
+        openPjLightbox(item.name || (type === "domain" ? "Carte de Domaine" : "Objet"), item.img);
+    }
+
+    /* États & Conditions */
+    function togglePlayerCondition(key) {
+        activePlayerConditions = activePlayerConditions.includes(key)
+            ? activePlayerConditions.filter(k => k !== key)
+            : [...activePlayerConditions, key];
+        renderPlayerConditions();
+        saveLocal();
+    }
+    function clearPlayerConditions() {
+        activePlayerConditions = [];
+        renderPlayerConditions();
+        saveLocal();
+    }
+    function renderPlayerConditions() {
+        const chipsEl = document.getElementById("playerConditionsChips");
+        const defsEl = document.getElementById("playerConditionsDefs");
+        if (!chipsEl || !defsEl) return;
+
+        chipsEl.innerHTML = PLAYER_CONDITIONS.map(c => {
+            const isAct = activePlayerConditions.includes(c.key);
+            return `<button type="button" class="cond-chip ${isAct ? "active" : ""}" style="${isAct ? `background:${c.color};` : ""}" onclick="togglePlayerCondition('${c.key}')">${c.label}</button>`;
+        }).join("");
+
+        const selected = PLAYER_CONDITIONS.filter(c => activePlayerConditions.includes(c.key));
+        defsEl.innerHTML = selected.length
+            ? selected.map(c => `<div class="cond-def-item" style="border-left-color:${c.color};"><strong style="color:${c.color};">${c.label} :</strong> ${c.desc}</div>`).join("")
+            : `<div class="cond-def-empty">Aucun état sélectionné. Cliquez sur un bouton ci-dessus pour afficher sa définition.</div>`;
+    }
+
+    /* Druide */
+    function updateSelectedFormTitle() {
+        const sel = document.getElementById("activeAnimalForm");
+        const container = document.getElementById("animalFormsContainer");
+        if (!sel || !container) return;
+        const key = sel.value;
+        if (!key || key === "none") { container.style.display = "none"; return; }
+        container.style.display = "block";
+        const saved = druidFormsData[key] || {};
+        const optText = sel.options[sel.selectedIndex]?.text || "";
+        document.getElementById("activeFormName").value = saved.name || optText;
+        setImageSrc("imgActiveForm", saved.img || "");
+        saveLocal();
+    }
+    function saveCurrentForm() {
+        const key = document.getElementById("activeAnimalForm")?.value;
+        if (!key || key === "none") return;
+        druidFormsData[key] = {
+            name: document.getElementById("activeFormName")?.value || "",
+            img: document.getElementById("imgActiveForm")?.getAttribute("src") || ""
+        };
+    }
+
+    /* Séraphin */
+    function rollPrayerDice() {
+        const count = Math.max(1, parseInt(document.getElementById("seraphinTrait")?.value, 10) || 1);
+        const container = document.getElementById("prayerDiceContainer");
+        if (!container) return;
+        container.innerHTML = "";
+        for (let i = 0; i < count; i++) {
+            const val = Math.floor(Math.random() * 4) + 1;
+            const die = document.createElement("span");
+            die.className = "prayer-die";
+            die.textContent = val;
+            die.onclick = () => { die.classList.toggle("used"); saveLocal(); };
+            container.appendChild(die);
+        }
+        saveLocal();
+    }
+
+    /* Sauvegarde / Export / Import (tolérant aux anciens JSON) */
+    function buildPayload() {
+        saveCurrentForm();
+        const fields = {};
+        FIELD_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) fields[id] = el.value;
+        });
+
+        const images = {};
+        IMAGE_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) images[id] = el.getAttribute("src") || "";
+        });
+
+        const checkboxes = {};
+        CHECKBOX_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) checkboxes[id] = Boolean(el.checked);
+        });
+
+        const dice = Array.from(document.querySelectorAll("#prayerDiceContainer .prayer-die")).map(d => ({
+            val: d.textContent, used: d.classList.contains("used")
+        }));
+
+        return {
+            theme: document.getElementById("themeSelect")?.value || "theme-Guerrier",
+            cardsPerRow: currentCardsPerRow,
+            fields, images, checkboxes,
+            activeConditions: activePlayerConditions,
+            druidFormsData,
+            prayerDice: dice,
+            experiences,
+            domainCards,
+            inventoryCards
+        };
+    }
+
+    function applyPayload(data) {
+        if (!data || typeof data !== "object") return;
+
+        const srcFields = (data.fields && typeof data.fields === "object") ? data.fields : data;
+        const srcImages = (data.images && typeof data.images === "object") ? data.images : data;
+        const srcChecks = (data.checkboxes && typeof data.checkboxes === "object")
+            ? data.checkboxes
+            : ((data.levels && typeof data.levels === "object") ? data.levels : data);
+
+        const themeVal = data.theme || srcFields.themeSelect || srcFields.theme;
+        const themeSel = document.getElementById("themeSelect");
+        if (themeSel && themeVal) {
+            themeSel.value = themeVal;
+            document.body.className = themeVal === "theme-dark" ? "" : themeVal;
+        }
+
+        const colsVal = data.cardsPerRow || srcFields.cardsPerRow || 3;
+        setCardsPerRow(colsVal, true);
+
+        FIELD_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && srcFields[id] !== undefined && typeof srcFields[id] !== "object") el.value = srcFields[id];
+        });
+
+        IMAGE_IDS.forEach(id => {
+            const val = srcImages[id] !== undefined ? srcImages[id] : srcFields[id];
+            if (typeof val === "string") setImageSrc(id, val);
+        });
+
+        CHECKBOX_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            const val = srcChecks[id] !== undefined ? srcChecks[id] : srcFields[id];
+            if (el && val !== undefined) el.checked = Boolean(val);
+        });
+
+        // Expériences
+        if (Array.isArray(data.experiences)) {
+            experiences = data.experiences.map(e => ({ name: e.name || "", val: e.val ?? 0, desc: e.desc || "" }));
+        } else {
+            const migrated = [];
+            for (let i = 1; i <= 3; i++) {
+                const n = srcFields[`exp${i}Name`];
+                const v = srcFields[`exp${i}Val`];
+                const d = srcFields[`exp${i}Desc`];
+                if (n !== undefined || v !== undefined || d !== undefined) {
+                    migrated.push({ name: n || "", val: v ?? 0, desc: d || "" });
+                }
+            }
+            if (migrated.length) experiences = migrated;
+        }
+        renderExperiences();
+
+        // Cartes de Domaine
+        if (Array.isArray(data.domainCards)) {
+            domainCards = data.domainCards.map(c => ({ name: c.name || "", img: c.img || "" }));
+        } else {
+            const migrated = [];
+            for (let i = 1; i <= 10; i++) {
+                const n = srcFields[`card${i}Name`];
+                const img = srcImages[`imgCard${i}`] !== undefined ? srcImages[`imgCard${i}`] : srcFields[`imgCard${i}`];
+                if (n !== undefined || img !== undefined) migrated.push({ name: n || "", img: img || "" });
+            }
+            if (migrated.length) domainCards = migrated;
+        }
+        renderDynamicCards("domain");
+
+        // Inventaire
+        if (Array.isArray(data.inventoryCards)) {
+            inventoryCards = data.inventoryCards.map(c => ({ name: c.name || "", img: c.img || "" }));
+        } else {
+            const migrated = [];
+            for (let i = 1; i <= 12; i++) {
+                const n = srcFields[`invCard${i}Name`];
+                const img = srcImages[`imgInvCard${i}`] !== undefined ? srcImages[`imgInvCard${i}`] : srcFields[`imgInvCard${i}`];
+                if (n !== undefined || img !== undefined) migrated.push({ name: n || "", img: img || "" });
+            }
+            if (migrated.length) inventoryCards = migrated;
+        }
+        renderDynamicCards("inventory");
+
+        druidFormsData = (data.druidFormsData && typeof data.druidFormsData === "object")
+            ? data.druidFormsData
+            : ((srcFields.druidFormsData && typeof srcFields.druidFormsData === "object") ? srcFields.druidFormsData : {});
+        updateSelectedFormTitle();
+
+        if (Array.isArray(data.activeConditions)) {
+            activePlayerConditions = data.activeConditions.slice();
+        } else if (Array.isArray(srcFields.activeConditions)) {
+            activePlayerConditions = srcFields.activeConditions.slice();
+        } else {
+            const legacy = [srcFields.activeState1, srcFields.activeState2, srcFields.activeState3].filter(v => v && v !== "none");
+            activePlayerConditions = [...new Set(legacy)];
+        }
+        renderPlayerConditions();
+
+        const diceSource = Array.isArray(data.prayerDice) ? data.prayerDice : srcFields.prayerDice;
+        const diceWrap = document.getElementById("prayerDiceContainer");
+        if (diceWrap && Array.isArray(diceSource)) {
+            diceWrap.innerHTML = "";
+            diceSource.forEach(d => {
+                const die = document.createElement("span");
+                const isObj = d && typeof d === "object";
+                die.className = "prayer-die" + (isObj && d.used ? " used" : "");
+                die.textContent = isObj ? d.val : d;
+                die.onclick = () => { die.classList.toggle("used"); saveLocal(); };
+                diceWrap.appendChild(die);
+            });
+        }
+    }
+
+    function saveLocal() {
+        try { localStorage.setItem(PJ_STORAGE_KEY, JSON.stringify(buildPayload())); } catch (e) {}
+    }
 
     function exportCharacter() {
-        saveCurrentForm();
-        const data = {};
-        
-        textFields.forEach(id => { 
-            const el = document.getElementById(id); 
-            if(el) data[id] = (el.type === "checkbox") ? el.checked : el.value; 
-        });
-        
-        imageIds.forEach(id => { 
-            const img = document.getElementById(id); 
-            if(img && img.src.startsWith('data:image')) data[id] = img.src; 
-        });
-        
-        data.formsData = formsData;
-        data.prayerDiceData = prayerDiceData;
-
-        const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+        const payload = buildPayload();
+        const name = (payload.fields.charName || "personnage").trim().replace(/\s+/g, "_");
+        const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
+        const a = document.createElement("a");
         a.href = url;
-        a.download = (document.getElementById("charName").value || "Perso") + ".json";
+        a.download = `${name}-daggerheart.json`;
         a.click();
         URL.revokeObjectURL(url);
-    }
-
-    // --- COPIER POUR GOOGLE DOCS ---
-    function copyForGoogleDocs() {
-        const name = document.getElementById("charName").value || "Personnage";
-        const sacText = document.getElementById("invSlots").value.replace(/\n/g, '<br>');
-        const notesText = document.getElementById("adventureNotes").value.replace(/\n/g, '<br>');
-
-        // Récupération des états actifs
-        let activeStatesArr = [];
-        for (let i = 1; i <= 3; i++) {
-            let val = document.getElementById('activeState' + i).value;
-            if (val !== 'none' && statesData[val]) {
-                activeStatesArr.push(statesData[val].name || val);
-            }
-        }
-        let activeStatesText = activeStatesArr.length > 0 ? activeStatesArr.join(' | ') : "Aucun";
-
-        const htmlContent = `
-            <div style="background-color: #ffffff; color: #000000; font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.3;">
-                <h2 style="margin-top: 0; margin-bottom: 4px; color: #000000; border-bottom: 1px solid #ccc; padding-bottom: 2px; font-size: 14pt;">${name}</h2>
-                <p style="margin-top: 0; margin-bottom: 12px;">
-                    <strong>Pronoms :</strong> ${document.getElementById("charPronouns").value} | 
-                    <strong>Niveau :</strong> ${document.getElementById("charLevel").value} | 
-                    <strong>Compétence :</strong> ${document.getElementById("charCompetence").value}
-                </p>
-
-                <h3 style="margin-bottom: 2px; font-size: 11pt; color: #000000; font-weight: bold; text-decoration: underline;">Caractéristiques</h3>
-                <p style="margin-top: 0; margin-bottom: 12px;">
-                    <strong>Agi :</strong> ${document.getElementById("statAgi").value} | 
-                    <strong>For :</strong> ${document.getElementById("statStr").value} | 
-                    <strong>Fin :</strong> ${document.getElementById("statFin").value} | 
-                    <strong>Ins :</strong> ${document.getElementById("statIns").value} | 
-                    <strong>Pré :</strong> ${document.getElementById("statPre").value} | 
-                    <strong>Sav :</strong> ${document.getElementById("statKno").value}
-                </p>
-
-                <h3 style="margin-bottom: 2px; font-size: 11pt; color: #000000; font-weight: bold; text-decoration: underline;">Jauges, Défense & États</h3>
-                <p style="margin-top: 0; margin-bottom: 12px;">
-                    <strong>HP :</strong> ${document.getElementById("valHPCurr").value} / ${document.getElementById("valHPMax").value} | 
-                    <strong>Stress :</strong> ${document.getElementById("valStressCurr").value} / ${document.getElementById("valStressMax").value} | 
-                    <strong>Espoir :</strong> ${document.getElementById("valHopeCurr").value} / ${document.getElementById("valHopeMax").value} <br>
-                    <strong>Esquive :</strong> ${document.getElementById("valEvasion").value} | 
-                    <strong>Armure :</strong> ${document.getElementById("valArmorCurr").value} / ${document.getElementById("valArmorMax").value} | 
-                    <strong>Seuils :</strong> ${document.getElementById("valThresholds").value} <br>
-                    <strong>🎭 États subis :</strong> ${activeStatesText}
-                </p>
-
-                <h3 style="margin-bottom: 2px; font-size: 11pt; color: #000000; font-weight: bold; text-decoration: underline;">Expériences</h3>
-                <p style="margin-top: 0; margin-bottom: 12px;">
-                    <strong>Expérience 1 :</strong> ${document.getElementById("exp1Name").value} (+${document.getElementById("exp1Val").value}) | 
-                    <strong>Expérience 2 :</strong> ${document.getElementById("exp2Name").value} (+${document.getElementById("exp2Val").value}) | 
-                    <strong>Expérience 3 :</strong> ${document.getElementById("exp3Name").value} (+${document.getElementById("exp3Val").value})
-                </p>
-
-                <h3 style="margin-bottom: 2px; font-size: 11pt; color: #000000; font-weight: bold; text-decoration: underline;">Fondations</h3>
-                <p style="margin-top: 0; margin-bottom: 12px;">
-                    <strong>Classe :</strong> ${document.getElementById("classCardName").value} | 
-                    <strong>Ascendance :</strong> ${document.getElementById("ancestryCardName").value} | 
-                    <strong>Communauté :</strong> ${document.getElementById("communityCardName").value} | 
-                    <strong>Origine :</strong> ${document.getElementById("originCardName").value}
-                </p>
-
-                <h3 style="margin-bottom: 2px; font-size: 11pt; color: #000000; font-weight: bold; text-decoration: underline;">Équipement Actif</h3>
-                <p style="margin-top: 0; margin-bottom: 12px;">
-                    <strong>Arme 1 :</strong> ${document.getElementById("wpn1Name").value} | 
-                    <strong>Arme 2 :</strong> ${document.getElementById("wpn2Name").value} | 
-                    <strong>Armure :</strong> ${document.getElementById("armorName").value}
-                </p>
-
-                <h3 style="margin-bottom: 2px; font-size: 11pt; color: #000000; font-weight: bold; text-decoration: underline;">Domaines & Inventaire (Cartes)</h3>
-                <p style="margin-top: 0; margin-bottom: 12px;">
-                    <strong>Capacités :</strong> ${document.getElementById("card1Name").value} | ${document.getElementById("card2Name").value} | ${document.getElementById("card3Name").value} | ${document.getElementById("card4Name").value} | ${document.getElementById("card5Name").value}<br>
-                    <strong>Objets :</strong> ${document.getElementById("invCard1Name").value} | ${document.getElementById("invCard2Name").value} | ${document.getElementById("invCard3Name").value} | ${document.getElementById("invCard4Name").value} | ${document.getElementById("invCard5Name").value}
-                </p>
-
-                <h3 style="margin-bottom: 2px; font-size: 11pt; color: #000000; font-weight: bold; text-decoration: underline;">Sac, Or & Notes</h3>
-                <p style="margin-top: 0; margin-bottom: 12px;">
-                    <strong>Or :</strong> ${document.getElementById("invGold").value}<br>
-                    <strong>Sac :</strong> ${sacText}<br>
-                    <strong>Notes :</strong> ${notesText}
-                </p>
-            </div>
-        `;
-
-        const tempDiv = document.createElement("div");
-        tempDiv.innerHTML = htmlContent;
-        tempDiv.style.position = "absolute";
-        tempDiv.style.left = "-9999px";
-        document.body.appendChild(tempDiv);
-
-        const range = document.createRange();
-        range.selectNodeContents(tempDiv);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-
-        try {
-            document.execCommand('copy');
-            showToast();
-        } catch (err) {
-            alert("Erreur lors de la copie.");
-        }
-
-        selection.removeAllRanges();
-        document.body.removeChild(tempDiv);
-    }
-
-    function showToast() {
-        const toast = document.getElementById("copyToast");
-        toast.className = "show";
-        setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
     }
 
     function importCharacter(event) {
         const file = event.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        
-        reader.onload = function(e) {
+        reader.onload = e => {
             try {
                 const data = JSON.parse(e.target.result);
-                
-                formsData = data.formsData || formsData;
-                prayerDiceData = data.prayerDiceData || [];
-                
-                textFields.forEach(id => { 
-                    const el = document.getElementById(id); 
-                    if(data[id] !== undefined && el) {
-                        if (el.type === "checkbox") el.checked = data[id];
-                        else el.value = data[id]; 
-                    } 
-                });
-                
-                imageIds.forEach(id => { 
-                    const img = document.getElementById(id); 
-                    if(data[id] && img) { img.src = data[id]; img.style.display = 'block'; } 
-                });
-                
-                changeTheme();
-                updateSelectedFormTitle();
-                updateSelectedState(1); updateSelectedState(2); updateSelectedState(3);
-                renderPrayerDice();
-                
-            } catch(err) {
-                alert("Erreur lors de la lecture du fichier de sauvegarde.");
+                applyPayload(data);
+                saveLocal();
+                showToast("Personnage chargé !");
+            } catch (err) {
+                alert("Erreur lors du chargement du personnage : fichier JSON invalide.");
             }
         };
         reader.readAsText(file);
+        event.target.value = "";
     }
 
-    window.onload = function() {
-        changeTheme();
-        renderPrayerDice();
-        updateSelectedState(1); updateSelectedState(2); updateSelectedState(3);
-    };
-</script>
+    function showToast(msg) {
+        const toast = document.getElementById("copyToast");
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+    }
 
+    function copyForGoogleDocs() {
+        const p = buildPayload().fields;
+        const conds = activePlayerConditions
+            .map(k => PLAYER_CONDITIONS.find(c => c.key === k)?.label || k)
+            .join(", ") || "Aucun";
+        const exps = experiences.filter(e => e.name || e.desc).map(e => `${e.name} (+${e.val})`).join(", ") || "Aucune";
+        const text = [
+            `${p.charName || "Personnage"} (Niv. ${p.charLevel || 1}) — ${p.charPronouns || ""}`,
+            `HP: ${p.valHPCurr}/${p.valHPMax} | Stress: ${p.valStressCurr}/${p.valStressMax} | Espoir: ${p.valHopeCurr}/${p.valHopeMax} | Esquive: ${p.valEvasion} | Armure: ${p.valArmorCurr}/${p.valArmorMax}`,
+            `Traits: AGI ${p.statAgi}, FOR ${p.statStr}, FIN ${p.statFin}, INS ${p.statIns}, PRE ${p.statPre}, SAV ${p.statKno}`,
+            `Expériences: ${exps}`,
+            `États: ${conds}`
+        ].join("\n");
+        navigator.clipboard?.writeText(text).then(() => showToast("Résumé copié !"));
+    }
+
+    /* Modale Plein Écran */
+    function openPjLightbox(title, src) {
+        if (!src || src === window.location.href) return;
+        document.getElementById("pjLightboxTitle").textContent = title || "Carte";
+        document.getElementById("pjLightboxImg").src = src;
+        document.getElementById("pjLightbox").classList.add("open");
+    }
+    function closePjLightbox() {
+        document.getElementById("pjLightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closePjLightbox(); });
+
+    (function initSheet() {
+        document.querySelectorAll(".card").forEach(card => {
+            const img = card.querySelector("img.card-img-preview");
+            if (!img || card.querySelector(".btn-zoom-card")) return;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-zoom-card";
+            btn.textContent = "🔍";
+            btn.title = "Plein écran";
+
+            const openThis = e => {
+                if (e) e.stopPropagation();
+                const src = img.getAttribute("src");
+                if (!src) return;
+                const titleEl = card.querySelector(".card-title");
+                openPjLightbox(titleEl?.value || titleEl?.placeholder || "Carte", src);
+            };
+
+            btn.onclick = openThis;
+            img.addEventListener("click", openThis);
+            card.appendChild(btn);
+        });
+
+        const portrait = document.getElementById("imgPortrait");
+        if (portrait) {
+            portrait.addEventListener("click", () => {
+                const src = portrait.getAttribute("src");
+                if (!src) return;
+                openPjLightbox(document.getElementById("charName")?.value || "Portrait", src);
+            });
+        }
+
+        document.querySelectorAll("input, textarea, select").forEach(el => {
+            el.addEventListener("change", saveLocal);
+            if ((el.tagName === "INPUT" && el.type === "text") || el.tagName === "TEXTAREA") {
+                el.addEventListener("input", saveLocal);
+            }
+        });
+
+        try {
+            const saved = localStorage.getItem(PJ_STORAGE_KEY);
+            if (saved) {
+                applyPayload(JSON.parse(saved));
+            } else {
+                setCardsPerRow(3, true);
+                renderPlayerConditions();
+                renderExperiences();
+                renderDynamicCards("domain");
+                renderDynamicCards("inventory");
+            }
+        } catch (e) {
+            setCardsPerRow(3, true);
+            renderPlayerConditions();
+            renderExperiences();
+            renderDynamicCards("domain");
+            renderDynamicCards("inventory");
+        }
+    })();
+</script>
 </body>
 </html>
